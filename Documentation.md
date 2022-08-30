@@ -41,7 +41,7 @@ All param values will be URL-Encoded for you
 
 You can configure a default base URL to be used for all requests that do not contain a full URL.
 
-This configuration will result in a GET to “http://homestar.com/runner”
+This configuration will result in a GET to "http://homestar.com/runner"
 
 ```gdscript
 Unirest.config().default_base_url = "http://homestar.com"
