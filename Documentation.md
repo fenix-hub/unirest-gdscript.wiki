@@ -15,7 +15,7 @@ var request: PostRequest = Unirest.post("http://localhost/post") \
       .query_string("apiKey", "123") \
       .field("parameter", "value") \
       .field("firstname", "Gary") \
-      .as_json();
+      .as_json()
 ```
 Requests are made when `as_[type]()` is invoked, possible types include `Json`, `String`, `Object`, `Empty` and `File`.
 
@@ -26,7 +26,7 @@ Sometimes you want to add dynamic parameters in the URL, you can easily do that 
 ```gdscript
 var request: GetRequest = Unirest.get("http://localhost/{fruit}") \
      .route_param("fruit", "apple") \
-     .as_string();
+     .as_string()
 
 # Results in `http://localhost/apple`
 ```
@@ -36,3 +36,75 @@ The placeholder `{fruit}` will be replaced with `apple`.
 The placeholder’s format is as easy as wrapping in curly braces: `{custom_name}`
 
 All param values will be URL-Encoded for you
+
+### Default Base URLs
+
+You can configure a default base URL to be used for all requests that do not contain a full URL.
+
+This configuration will result in a GET to “http://homestar.com/runner”
+
+```gdscript
+Unirest.config().default_base_url = "http://homestar.com"
+
+Unirest.get("/runner").as_string()
+```
+
+### Query Parameters
+
+Query-string params can be built up one by one
+
+```gdscript
+Unirest.get("http://localhost") \
+  .query_string("fruit", "apple") \
+  .query_string("droid", "R2D2") \
+  .as_string()
+
+# Results in "http://localhost?fruit=apple&droid=R2D2"
+```
+
+Again all param values will be URL-Encoded.
+
+You can also pass in query strings as arrays and maps:
+
+```gdscript
+Unirest.get("http://localhost") \
+  .query_string("fruit", ["apple", "orange"]) \
+  .as_string()
+
+# Results in "http://localhost?fruit=apple&fruit=orange"
+```
+
+## Headers
+
+Request headers can be added with the header method.
+
+```gdscript
+Unirest.get("http://localhost")
+  .header("Accept", "application/json")
+  .header("x-custom-header", "hello")
+  .as_string()
+```
+
+### Basic Authentication
+
+Unirest exposes a shortcut for doing basic auth when you need to. Unirest handles the Base64 encoding part. Please make sure you are always doing this over HTTPS!
+
+```gdscript
+Unirest.get("http://localhost") \
+  .basic_auth("user", "password1!") \
+  .as_string()
+
+# this adds the header "Authorization: Basic dXNlcjpwYXNzd29yZDEh"
+```
+
+### Bearer Authentication
+
+In addition to the `Basic` authentication, it is also possible to do bearer auth with a JWT or an Api Token.
+
+```gdscript
+Unirest.get("http://localhost") \
+  .bearer_auth("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...") \
+  .as_string()
+
+# this adds the header "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
