@@ -108,3 +108,35 @@ Unirest.get("http://localhost") \
 
 # this adds the header "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
+
+## Body Data
+
+### Entity Bodies
+
+You can post entity objects as the full body easily. This is the default behavior of most REST services.
+
+Unless you specify otherwise the default `Content-Type` is `text/plain; charset=UTF-8`
+
+```gdscript
+Unirest.post("http://localhost") \
+  .body("This is the entire body") \
+  .as_empty()
+```
+
+You can also post as a `Object` that is written as a GDScript ![inner class](https://docs.godotengine.org/en/3.5/tutorials/scripting/gdscript/gdscript_basics.html#inner-classes) or a script extending `Object` class. Unirest comes with a default mapper that will serialize to json (a GDScript `Dictionary`).
+
+```gdscript
+class SomeObject:
+  var mykey: String  
+  
+  func _init(_mykey: String) -> void:
+    self.mykey = mykey
+
+
+Unirest.post("http://localhost") \
+  .header("Content-Type", "application/json") \
+  .body(SomeObject.new("value")) \
+  .as_empty()
+
+# This will use the default mapper to serialize the object into JSON (Dictionary).
+```
