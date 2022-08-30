@@ -31,8 +31,8 @@ var request: GetRequest = Unirest.get("http://localhost/{fruit}") \
 # Results in `http://localhost/apple`
 ```
 
-The placeholder {fruit} will be replaced with apple.
+The placeholder `{fruit}` will be replaced with `apple`.
 
-The placeholder’s format is as easy as wrapping in curly braces: {custom_name}
+The placeholder’s format is as easy as wrapping in curly braces: `{custom_name}`
 
 All param values will be URL-Encoded for you
